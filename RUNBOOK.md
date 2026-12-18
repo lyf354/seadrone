@@ -110,6 +110,9 @@ pip freeze > requirements.txt
 | 框整体偏移 | 坐标未归一化或未还原 | 检查转换脚本的宽高与中心点计算 |
 | 图片颜色异常 | OpenCV 是 BGR，PIL 是 RGB | 转换通道顺序 |
 | 训练中断 | 网络 / 断电 | 开 `resume`，日志落盘 |
+| `python` 提示 `Python was not found`（弹微软商店） | 命中的是 Windows 的**应用执行别名占位符**，机器上根本没有 Python | 别点「打开商店」。装 Miniconda 后在 **Anaconda Prompt** 里跑，或用完整路径 `D:\miniconda3\python.exe` |
+| `py -3 --version` 报 `No Installed Pythons Found` | 同上，说明只有启动器、没有解释器 | 同上 |
+| `conda` 命令找不到 | 安装时没勾「加入 PATH」 | 开始菜单搜 **Anaconda Prompt (miniconda3)**，在那个窗口里操作 |
 
 ---
 
@@ -120,3 +123,30 @@ pip freeze > requirements.txt
 | S0 自查 | 本文件、报错搜索 | 立刻 | 90% 的问题在这一级 |
 | S1 团队 | 群里提问 + 学长 | 24 h | 数据集格式、指标口径、连续两天无进展 |
 | S2 技术负责人 | 微信直发（附完整报错 + 已尝试操作） | 48 h | SAHI / 训练 / 评测脚本相关 |
+
+---
+
+## 下载实测（待填）
+
+> 换网络、换镜像、换时间段都补一行。这一节的目的只有一个：让下一个人知道「大概要多久、会不会断」。
+> 数据放哪、为什么不能提交进仓库，见 [data/README.md](data/README.md)。
+
+| 日期 | 网络 | 镜像 | 总体积 | 实测速度 | 总耗时 | 断点续传 | 遇到的问题 |
+|---|---|---|---|---|---|---|---|
+| | | | | | | 是 / 否 | |
+| | | | | | | | |
+
+**怎么测（3 分钟，不影响正式下载）**：
+
+```bash
+# 1) 只核验、不下载，确认脚本可用
+python scripts/download_data.py --out D:/data/SeaDronesSee --verify-only
+
+# 2) 正式下载（中断后重跑同一条命令即可续传）
+python scripts/download_data.py --out D:/data/SeaDronesSee
+```
+
+**记录要点**：
+- 速度按「GB / 分钟」估，不用精确
+- 断点续传要真测：下到一半按 Ctrl+C，重跑，看是否跳过已下载部分
+- 若有报错，把**首行**错误文字抄进最后一列，不要只写「失败」

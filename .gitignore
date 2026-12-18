@@ -1,5 +1,7 @@
 # ---- 数据与权重：绝不进仓库（纪律 ①）----
-data/
+# data/ 只保留路径说明，其余一律忽略
+data/*
+!data/README.md
 datasets/
 runs/
 weights/
