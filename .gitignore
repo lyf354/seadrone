@@ -1,31 +1,46 @@
-# ---- 数据与权重：绝不进仓库（纪律 ①）----
+# ---- 数据与权重：绝不进仓库（规划书 8.4 纪律①）----
 # data/ 只保留路径说明，其余一律忽略
 data/*
 !data/README.md
 datasets/
 runs/
 weights/
+
 *.pt
 *.pth
 *.onnx
 *.engine
+*.torchscript
+
+# ---- 视频与数据集压缩包（走网盘）----
 *.mp4
 *.avi
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
 
-# ---- Python 缓存 ----
+# ---- Python ----
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.venv/
+venv/
+env/
+*.egg-info/
 .pytest_cache/
 .cache/
+wandb/
 
-# ---- 环境与编辑器 ----
-.env
-.venv/
+# ---- 系统 / 编辑器 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
 .idea/
 .vscode/
+*.swp
 
-# ---- 系统 ----
-Thumbs.db
-desktop.ini
-.DS_Store
+# ---- 本地路径与密钥（不要提交任何绝对路径配置文件）----
+*.local.yaml
+.env

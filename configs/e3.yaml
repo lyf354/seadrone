@@ -1,0 +1,16 @@
+# E3 · 大切片（看增益是否随切片增大而衰减）
+id: E3
+desc: SAHI 切片 800 / overlap 0.2 / imgsz 640
+mode: sliced
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+slice: 800
+overlap: 0.2
+effective_scale: 0.80    # 下采样
+notes: >
+  若 E3 的 APs 介于 E2 与 E0 之间，说明增益随切片增大而衰减；
+  若 E3 ≈ E2，说明瓶颈不在有效分辨率，而在别的因素。

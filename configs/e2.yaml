@@ -1,0 +1,15 @@
+# E2 · 与训练输入同尺寸（最可能的推荐配置）
+id: E2
+desc: SAHI 切片 640 / overlap 0.2 / imgsz 640
+mode: sliced
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+slice: 640
+overlap: 0.2
+effective_scale: 1.00
+notes: >
+  切片尺寸与训练 imgsz 一致，尺度偏移最小；这是 G2 与最终推荐的核心候选。

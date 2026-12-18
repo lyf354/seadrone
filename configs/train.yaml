@@ -1,0 +1,26 @@
+# YOLOv8n 基线训练配置（规划书 6.3）
+#
+# 用法：
+#   yolo detect train data=configs/data.yaml model=yolov8n.pt imgsz=640 epochs=60 batch=8 ^
+#     seed=0 optimizer=SGD lr0=0.01 patience=15 amp=True workers=2 ^
+#     project=runs/train name=e0_seed0
+#
+# 复现要点：
+#   - 优化器显式写 SGD，不用 auto（auto 的落点随配置变化，不可复现）
+#   - seed 取 0 / 1 / 2 三个，用于报告「均值 ± 标准差」；后续切片实验用中位数种子的权重
+#   - 收敛检查：最佳 epoch 不应落在最后 10 个 epoch 内；若仍在下降，延长到 80 epoch 并记录原因
+
+model: yolov8n.pt          # 预训练权重（COCO），首次运行自动下载
+data: configs/data.yaml     # 冻结后的数据集配置
+
+imgsz: 640                  # 与 E0 基线一致
+epochs: 60                  # 50–80；先验证可行性，不照搬 500
+batch: 8                    # 8GB 显存 + 4K 图实测 16 会 OOM；实际值必须写进记录表
+optimizer: SGD
+lr0: 0.01                   # 若改用 AdamW，降到 0.001 量级
+patience: 15                # 验证指标长期不升即停
+amp: true                   # 显存不足优先开 AMP
+workers: 2                  # 8 个 worker 各解码 4K 图会 OOM；Windows 报 DataLoader 错改为 0
+seed: 0
+project: runs/train
+name: e0_seed0

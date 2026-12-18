@@ -1,15 +1,24 @@
-# 本文件由 `pip freeze > requirements.txt` 生成，不是手写的。
+# 可安装依赖（Python 3.11 / Windows）
 #
-# 使用时：
-#   1. 按 RUNBOOK 装完环境
-#   2. pip freeze > requirements.txt
-#   3. 提交（装好当天就提交，对应 7.4 版本锁定）
+# ⚠️ torch / torchvision / torchaudio 不在这里 —— 必须先单独装 CUDA 版：
+#     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+# 因为 requirements 里写 torch 会被 pip 从 PyPI 解析成 CPU 版，覆盖掉 CUDA 版。
 #
-# 为什么现在是空的：
-#   手写版本号容易和实际环境不一致，反而制造「同一份 requirements 装出两套环境」的坑。
-#   装完照实导出，才是真锁定。
+# 安装：
+#     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+#     pip install -r requirements.txt
 #
-# 三条纪律（7.4）：
-#   * 任何升级先在分支上试，跑通一次完整评测再合并
-#   * 升级前后各留一次基线数字，确认指标没有漂移
-#   * 同时导出 environment.yml 作为兜底（conda env export > environment.yml）
+# 完整快照（含传递依赖与 +cu128 本地版本号）见 requirements-lock.txt
+
+ultralytics==8.4.216
+sahi==0.14.0
+
+# 脚本直接依赖
+huggingface_hub==2.4.0    # scripts/download_data.py 下载数据集用
+opencv-python==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0
+PyYAML==6.0.4
+tqdm==4.70.1
+matplotlib==3.11.2        # scripts/plot_w2.py 出图
+pycocotools==2.0.11       # scripts/evaluate.py 计算 APs/APm/APl

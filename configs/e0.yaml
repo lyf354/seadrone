@@ -1,0 +1,16 @@
+# E0 · 整图基线（一切对比的锚点）
+id: E0
+desc: 整图推理，imgsz=640，锚点
+mode: whole              # whole | sliced | h3_rule
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+slice: null              # 整图无切片
+overlap: null
+effective_scale: 0.30    # imgsz / 切片尺寸；整图按 4K 长边估算
+notes: >
+  E-1、E1–E4、E6、E7 的所有差值都以本行为基准。
+  评测脚本与验证集必须与其它实验完全一致。

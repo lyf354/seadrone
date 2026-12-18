@@ -1,0 +1,16 @@
+# E4 · 提高重叠（看边界目标是否改善）
+id: E4
+desc: SAHI 切片 640 / overlap 0.3 / imgsz 640
+mode: sliced
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+slice: 640
+overlap: 0.3
+effective_scale: 1.00
+notes: >
+  与 E2 唯一差别是 overlap。切片数成倍增加，只影响时延与边界目标；
+  时间不够时本组可放弃，它只影响对重叠率的解释力度。

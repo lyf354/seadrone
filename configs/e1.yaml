@@ -1,0 +1,16 @@
+# E1 · 最小切片（验证增益上限与代价）
+id: E1
+desc: SAHI 切片 512 / overlap 0.2 / imgsz 640
+mode: sliced
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+slice: 512
+overlap: 0.2
+effective_scale: 1.25    # 640 / 512，上采样
+notes: >
+  切片越小，小目标相对面积越大，但切片数与时延上升最快。
+  本组给「增益天花板」，同时给出代价上限。

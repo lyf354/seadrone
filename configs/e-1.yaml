@@ -1,0 +1,16 @@
+# E-1 · 分辨率对照（只提 imgsz，不切片）
+id: E-1
+desc: 整图推理，imgsz=1280
+mode: whole
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 1280
+conf: 0.25
+iou: 0.5
+slice: null
+overlap: null
+effective_scale: 0.59    # 按 4K 长边估算
+notes: >
+  用于把「分辨率的增益」与「切片的增益」分开：E-1 − E0 是分辨率本身的贡献。
+  8 GB 显存不够时改 imgsz=1024，并在记录表里注明实际值。

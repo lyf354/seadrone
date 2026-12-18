@@ -1,0 +1,23 @@
+# E7 · 分辨率自适应规则（条件性实验）
+id: E7
+desc: 按图像高度 H 分段选择推理方式，与 E2 比 APs 与时延
+mode: h3_rule
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: 0.25
+iou: 0.5
+overlap: 0.2
+effective_scale: 随 H 变
+rule:
+  - when: "H < 800"
+    action: "整图推理，imgsz=1280"
+  - when: "800 <= H < 1600"
+    action: "SAHI(slice=800, overlap=0.2)"
+  - when: "H >= 1600"
+    action: "SAHI(slice=640, overlap=0.2)"
+notes: >
+  ⚠️ 执行前提：W2 的分辨率核验结论必须是「唯一分辨率占比 < 50%」。
+  若 ≥ 90%，H3 不适用，取消本组，W10 改为 E6 深化 + 失败案例分析；
+  若 50%–90%，有条件做，W5 再确认一次，预期收益有限，结论如实记录。

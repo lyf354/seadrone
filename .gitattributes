@@ -1,0 +1,8 @@
+# Windows 批处理文件必须用 CRLF，cmd.exe 会把 LF/UTF-8 解析坏（P4 #14）
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# 图片按二进制处理，避免任何 EOL 转换
+*.png binary
+*.jpg binary
+*.jpeg binary

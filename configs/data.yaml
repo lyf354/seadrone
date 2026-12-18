@@ -1,21 +1,37 @@
-# YOLOv8 数据配置
-# —— W3-1 冻结后不得再改；冻结版提交进仓库，所有人共用这一份。
+# SeaDronesSee v2 · YOLO 格式 · 数据集配置（已冻结）
 #
-# 待填：以下字段以实际下载目录与数据集自带 data.yaml 为准（规划书 11.3「待核实项」）
+# 冻结时间：2026-11-21
+# 数据来源：HuggingFace 镜像 dronefreak/SeaDronesSee
+# 冻结规则：names 与 split 列表不得再改；只有 path 允许按机器调整。
+#           改 names = 换数据集 = 全部实验重跑。
+#
+# ── 核验结果（交接包 P2，2026-11-21 实测）────────────────────────
+#   图像 10,477（train 8,930 / val 1,547）；标注 10,477
+#   配对 1:1 —— 标注缺失 0，空标注文件 0
+#   实例 67,390；COCO small（面积 <32²）24,759（36.7%）
+#   短边分桶：b_lt16 9.5% / b_16_32 37.7% / b_32_64 32.1% / b_ge64 20.7%
+#   分辨率 24 种；唯一分辨率 3840x2160 占 65.2% → H3「有条件做」
+#   类别实例：0 swimmer 43,302 / 1 boat 15,236 / 2 jetski 2,650
+#             / 3 life_saving_appliances 1,253 / 4 buoy 4,949（长尾）
+#
+# ── 说明 ────────────────────────────────────────────────────────
+#   无 test split：images/test 是竞赛隐藏集、无公开标注，镜像只提供 train/val。
+#   划分沿用官方划分，不自行重划（规划书 6.5 评测协议）。
 
-path: D:/data/SeaDronesSee      # 数据集根目录。绝对路径，纯英文，不要带空格
-train: images/train
-val: images/val
-test: images/test
+path: E:/seadrone-data/SeaDronesSee/data
 
-# 类别映射：id 与名称必须和数据集 names 完全一致，固定后写进配置，任何人不得再改
+train:
+  - images/train/shard_000
+  - images/train/shard_001
+  - images/train/shard_002
+
+val:
+  - images/val/shard_000
+
+nc: 5
 names:
-  0: TODO_类别0
-  1: TODO_类别1
-  # ... 按 data.yaml 补全，漏一个类别，所有指标作废
-
-# 核验备注（填完 P2 后回填这里，方便 W5 复核）
-# 图像总数:
-# 标注文件数:
-# 空标注图数:
-# 官方划分: train/val/test =
+  0: swimmer
+  1: boat
+  2: jetski
+  3: life_saving_appliances
+  4: buoy

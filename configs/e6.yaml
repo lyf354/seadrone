@@ -1,0 +1,16 @@
+# E6 · 工作点敏感性（conf 三档）
+id: E6
+desc: SAHI 切片 640 / overlap 0.2 / imgsz 640，conf 取 0.15 / 0.25 / 0.35
+mode: sliced
+data: configs/data.yaml
+weights: runs/train/e0_seed0/weights/best.pt
+split: val
+imgsz: 640
+conf: [0.15, 0.25, 0.35]   # 三档分别跑
+iou: 0.5
+slice: 640
+overlap: 0.2
+effective_scale: 1.00
+notes: >
+  conf 只影响固定工作点下的 P/R 与虚警数，不改变 APs。
+  因此本组报告 P / R / F1 与「每图虚警数」，不要写成「AP 增益」。
